@@ -12,7 +12,22 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AlacenaDigital">
         <activity
-            android:name=".MainActivity"
+            android:name=".activities.recetas.RecetasActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.inventario.EscanerCodigoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.inventario.FormularioProductoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.inventario.DetalleProductoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.inventario.InventarioActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.home.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

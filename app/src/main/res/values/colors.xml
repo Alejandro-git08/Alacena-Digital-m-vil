@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <color name="fondo_principal">#B7A6A6</color>
+
+    <color name="fondo_tarjeta">#E7DECD</color>
+
+    <color name="rojo_principal">#E54C46</color>
+
+    <color name="verde_confirmacion">#34C759</color>
+
+    <color name="blanco">#FFFFFF</color>
+
+    <color name="negro">#000000</color>
+
 </resources>
