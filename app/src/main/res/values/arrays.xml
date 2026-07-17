@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="unidades_medida">
+
+        <item>Unidades</item>
+
+        <item>Kilogramos (kg)</item>
+
+        <item>Gramos (g)</item>
+
+        <item>Libras (lb)</item>
+
+        <item>Litros (L)</item>
+
+        <item>Mililitros (ml)</item>
+
+        <item>Paquetes</item>
+
+        <item>Botellas</item>
+
+        <item>Latas</item>
+
+        <item>Cajas</item>
+
+        <item>Bolsas</item>
+
+    </string-array>
+
+    <string-array name="categorias">
+
+        <item>Lácteos</item>
+        <item>Carnes</item>
+        <item>Granos</item>
+        <item>Bebidas</item>
+        <item>Enlatados</item>
+        <item>Frutas</item>
+        <item>Verduras</item>
+        <item>Congelados</item>
+        <item>Snacks</item>
+        <item>Condimentos</item>
+        <item>Otros</item>
+
+    </string-array>
+
+</resources>
