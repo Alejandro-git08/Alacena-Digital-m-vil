@@ -13,4 +13,8 @@
 
     <color name="negro">#000000</color>
 
+    <color name="beige_fondo">#EDE6DA</color>
+
+    <color name="rojo_alacena">#D9534F</color>
+
 </resources>

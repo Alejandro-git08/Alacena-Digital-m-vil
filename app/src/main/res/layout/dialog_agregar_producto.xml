@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/btnAgregarDelInventario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Añadir producto del inventario"
+        android:textSize="16sp"
+        android:padding="16dp"
+        android:background="?attr/selectableItemBackground" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#DDD" />
+
+    <TextView
+        android:id="@+id/btnAgregarNuevo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Añadir nuevo producto"
+        android:textSize="16sp"
+        android:padding="16dp"
+        android:background="?attr/selectableItemBackground" />
+
+</LinearLayout>
