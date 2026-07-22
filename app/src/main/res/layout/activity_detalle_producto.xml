@@ -15,7 +15,7 @@
         android:background="@color/rojo_principal"
         app:title="Producto"
         app:titleCentered="true"
-        app:titleTextColor="@android:color/white"
+        app:titleTextColor="@color/blanco"
         app:navigationIcon="@drawable/ic_back"
         app:navigationIconTint="@android:color/white"
         app:layout_constraintTop_toTopOf="parent"
@@ -36,8 +36,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Imagen -->
-
             <ImageView
                 android:id="@+id/imgProducto"
                 android:layout_width="180dp"
@@ -54,9 +52,9 @@
                 android:gravity="center"
                 android:text="Leche"
                 android:textSize="24sp"
-                android:textStyle="bold"/>
-
-            <!-- Información General -->
+                android:textStyle="bold"
+                android:textColor="@color/negro"
+                />
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
@@ -106,8 +104,6 @@
 
             </androidx.cardview.widget.CardView>
 
-            <!-- Fechas -->
-
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -144,8 +140,6 @@
 
             </androidx.cardview.widget.CardView>
 
-            <!-- Código -->
-
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -175,8 +169,6 @@
                 </LinearLayout>
 
             </androidx.cardview.widget.CardView>
-
-            <!-- Descripción -->
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
@@ -213,7 +205,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Editar"/>
+                android:text="Editar"
+                android:backgroundTint="@color/rojo_principal"
+                />
 
             <Button
                 android:id="@+id/btnEliminar"
@@ -221,7 +215,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text="Eliminar"
-                android:backgroundTint="#D32F2F"/>
+                android:backgroundTint="@color/rojo_principal"/>
 
         </LinearLayout>
 

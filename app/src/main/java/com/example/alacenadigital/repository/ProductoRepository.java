@@ -21,49 +21,31 @@ public class ProductoRepository {
 
     }
 
-    // Obtener todos los productos
     public List<Producto> obtenerProductos() {
-
         return dao.obtenerTodos();
-
     }
 
-    // Insertar producto
     public void insertar(Producto producto) {
-
         dao.insertar(producto);
-
     }
 
-    // Actualizar producto
     public void actualizar(Producto producto) {
-
         dao.actualizar(producto);
-
     }
 
-    // Eliminar producto
+    public Producto obtenerPorId(int id) {
+        return dao.obtenerPorId(id);
+    }
+
     public void eliminar(Producto producto) {
-
         dao.eliminar(producto);
-
     }
-
-    /**
-     * Solo se ejecuta la primera vez
-     */
     public void cargarDatosIniciales() {
-
         if (dao.contarProductos() == 0) {
-
             for (Producto p : DatosPrueba.obtenerProductos()) {
 
                 dao.insertar(p);
-
             }
-
         }
-
     }
-
 }

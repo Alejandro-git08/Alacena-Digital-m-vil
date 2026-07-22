@@ -6,7 +6,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
+    android:background="@color/fondo_principal">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbarFormulario"
@@ -16,9 +16,9 @@
         android:elevation="4dp"
         app:title="Producto"
         app:titleCentered="true"
-        app:titleTextColor="@android:color/white"
+        app:titleTextColor="@color/blanco"
         app:navigationIcon="@drawable/ic_back"
-        app:navigationIconTint="@android:color/white"
+        app:navigationIconTint="@color/blanco"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
@@ -38,8 +38,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="20dp">
-
-            <!-- Imagen -->
 
             <androidx.cardview.widget.CardView
                 android:layout_width="170dp"
@@ -66,10 +64,8 @@
                 android:layout_gravity="center"
                 android:layout_marginTop="8dp"
                 android:text="Tocar para seleccionar imagen"
-                android:textColor="#757575"
+                android:textColor="@color/negro"
                 android:textSize="13sp"/>
-
-            <!-- Información General -->
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
@@ -124,8 +120,6 @@
 
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Categoría -->
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -142,8 +136,6 @@
                         android:background="@drawable/spinner_background"
                         android:entries="@array/categorias"
                         android:paddingHorizontal="12dp"/>
-
-                    <!-- Cantidad y Unidad -->
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
@@ -189,8 +181,6 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
-
-                    <!-- Precio y Código -->
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
@@ -241,7 +231,6 @@
 
             </androidx.cardview.widget.CardView>
 
-            <!-- Información adicional -->
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardInformacionAdicional"
@@ -264,8 +253,6 @@
                         android:textSize="18sp"
                         android:textStyle="bold"/>
 
-                    <!-- Fecha de compra -->
-
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutFechaCompra"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -285,7 +272,6 @@
 
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Fecha de caducidad -->
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutFechaCaducidad"
@@ -306,7 +292,6 @@
 
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Descripción -->
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutDescripcion"
@@ -330,8 +315,6 @@
 
             </androidx.cardview.widget.CardView>
 
-            <!-- Botones -->
-
             <LinearLayout
                 android:id="@+id/layoutBotones"
                 android:layout_width="match_parent"
@@ -350,7 +333,9 @@
                     android:layout_marginEnd="8dp"
                     android:text="Cancelar"
                     android:textAllCaps="false"
-                    android:textSize="16sp"/>
+                    android:textSize="16sp"
+                    android:textColor="@color/rojo_principal"
+                    />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnGuardar"
@@ -360,7 +345,9 @@
                     android:layout_marginStart="8dp"
                     android:text="Guardar"
                     android:textAllCaps="false"
-                    android:textSize="16sp"/>
+                    android:textSize="16sp"
+                    android:backgroundTint="@color/rojo_principal"
+                    />
 
             </LinearLayout>
 

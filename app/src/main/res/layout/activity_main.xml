@@ -5,15 +5,13 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#E7DECD">
-
-    <!-- Barra superior -->
+    android:background="@color/fondo_principal">
 
     <View
         android:id="@+id/topBar"
         android:layout_width="0dp"
         android:layout_height="90dp"
-        android:background="#E54C46"
+        android:background="@color/rojo_principal"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
@@ -29,8 +27,6 @@
         app:layout_constraintBottom_toBottomOf="@id/topBar"
         app:layout_constraintStart_toStartOf="parent"/>
 
-    <!-- Logo -->
-
     <ImageView
         android:id="@+id/imgLogo"
         android:layout_width="220dp"
@@ -41,8 +37,6 @@
         app:layout_constraintTop_toBottomOf="@id/topBar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
-
-    <!-- Título Compras -->
 
     <TextView
         android:id="@+id/txtCompras"
@@ -57,8 +51,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Tarjeta Compras -->
-
     <androidx.cardview.widget.CardView
         android:id="@+id/cardCompras"
         android:layout_width="350dp"
@@ -66,7 +58,7 @@
         android:layout_marginTop="15dp"
         app:cardCornerRadius="10dp"
         app:cardElevation="8dp"
-        app:cardBackgroundColor="#E54C46"
+        app:cardBackgroundColor="@color/rojo_principal"
         app:layout_constraintTop_toBottomOf="@id/txtCompras"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -101,8 +93,6 @@
 
     </androidx.cardview.widget.CardView>
 
-    <!-- Inventario -->
-
     <TextView
         android:id="@+id/txtInventario"
         android:layout_width="wrap_content"
@@ -123,7 +113,7 @@
         android:layout_marginTop="15dp"
         app:cardCornerRadius="10dp"
         app:cardElevation="8dp"
-        app:cardBackgroundColor="#E54C46"
+        app:cardBackgroundColor="@color/rojo_principal"
         app:layout_constraintTop_toBottomOf="@id/txtInventario"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">

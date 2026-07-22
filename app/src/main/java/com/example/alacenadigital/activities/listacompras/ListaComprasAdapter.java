@@ -15,23 +15,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ListaComprasAdapter extends RecyclerView.Adapter<ListaComprasAdapter.ViewHolder> {
-
     public interface OnListaClickListener {
         void onListaClick(ListaCompra lista);
     }
-
     private List<ListaCompra> listas = new ArrayList<>();
     private final OnListaClickListener listener;
-
     public ListaComprasAdapter(OnListaClickListener listener) {
         this.listener = listener;
     }
-
     public void setListas(List<ListaCompra> nuevasListas) {
         this.listas = nuevasListas;
         notifyDataSetChanged();
     }
-
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {

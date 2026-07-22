@@ -37,17 +37,24 @@ public class EstadisticasActivity extends AppCompatActivity {
         int anioActual = Calendar.getInstance().get(Calendar.YEAR);
         List<String> anios = new ArrayList<>();
         for (int i = anioActual - 3; i <= anioActual; i++) anios.add(String.valueOf(i));
-        spinnerAnio.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, anios));
+
+        ArrayAdapter<String> adapterAnio = new ArrayAdapter<>(this, R.layout.spinner_item_texto_negro, anios);
+        adapterAnio.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerAnio.setAdapter(adapterAnio);
         spinnerAnio.setSelection(anios.size() - 1);
 
         String[] meses = {"Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
                 "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"};
-        spinnerMes.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, meses));
+
+        ArrayAdapter<String> adapterMes = new ArrayAdapter<>(this, R.layout.spinner_item_texto_negro, meses);
+        adapterMes.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerMes.setAdapter(adapterMes);
+        spinnerMes.setSelection(Calendar.getInstance().get(Calendar.MONTH));
 
         findViewById(R.id.btnAtras).setOnClickListener(v -> finish());
         findViewById(R.id.btnFiltrar).setOnClickListener(v -> filtrarYMostrar());
 
-        filtrarYMostrar(); // carga inicial con el mes/año actual
+        filtrarYMostrar(); // mes y año actual
     }
 
     private void filtrarYMostrar() {
@@ -63,7 +70,6 @@ public class EstadisticasActivity extends AppCompatActivity {
             List<CompraFactura> compras = repository.obtenerComprasEntreFechas(
                     inicio.getTimeInMillis(), fin.getTimeInMillis());
 
-            // Agrupamos por semana del mes (1 a 5)
             double[] totalesPorSemana = new double[5];
             for (CompraFactura c : compras) {
                 Calendar cal = Calendar.getInstance();

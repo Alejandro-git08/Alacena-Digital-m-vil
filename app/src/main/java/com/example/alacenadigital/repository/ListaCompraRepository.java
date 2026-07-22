@@ -5,7 +5,7 @@ import android.os.AsyncTask;
 
 import androidx.lifecycle.LiveData;
 
-import com.example.alacenadigital.database.appDatabase;
+import com.example.alacenadigital.database.AppDatabase;
 import com.example.alacenadigital.database.ListaCompraDao;
 import com.example.alacenadigital.database.ProductoListaDao;
 import com.example.alacenadigital.database.CompraFacturaDao;
@@ -25,13 +25,12 @@ public class ListaCompraRepository {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     public ListaCompraRepository(Application application) {
-        appDatabase db = appDatabase.getInstance(application);
+        AppDatabase db = AppDatabase.getInstance(application);
         listaDao = db.listaCompraDao();
         productoListaDao = db.productoListaDao();
         compraFacturaDao = db.compraFacturaDao();
     }
 
-    // ----- Listas -----
     public LiveData<List<ListaCompra>> obtenerListas() {
         return listaDao.obtenerTodas();
     }
@@ -44,7 +43,6 @@ public class ListaCompraRepository {
         executor.execute(() -> listaDao.eliminar(lista));
     }
 
-    // ----- Productos dentro de una lista -----
     public LiveData<List<ProductoListaCompra>> obtenerProductos(int listaId) {
         return productoListaDao.obtenerPorLista(listaId);
     }
@@ -61,7 +59,6 @@ public class ListaCompraRepository {
         executor.execute(() -> productoListaDao.eliminar(producto));
     }
 
-    // ----- Compras / facturas (para estadísticas) -----
     public void guardarCompra(int listaId, double total) {
         executor.execute(() -> compraFacturaDao.insertar(
                 new CompraFactura(listaId, total, System.currentTimeMillis())));

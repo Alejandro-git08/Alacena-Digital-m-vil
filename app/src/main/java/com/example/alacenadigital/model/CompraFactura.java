@@ -11,7 +11,7 @@ public class CompraFactura {
 
     private int listaId;
     private double total;
-    private long fecha; // timestamp (System.currentTimeMillis())
+    private long fecha;
 
     public CompraFactura(int listaId, double total, long fecha) {
         this.listaId = listaId;

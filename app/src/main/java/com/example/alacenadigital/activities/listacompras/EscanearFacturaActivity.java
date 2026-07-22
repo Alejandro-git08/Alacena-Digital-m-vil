@@ -30,6 +30,7 @@ public class EscanearFacturaActivity extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         IntentResult result = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
+
         if (result != null && result.getContents() != null) {
             double total = extraerTotal(result.getContents());
             if (total >= 0) {
@@ -45,19 +46,12 @@ public class EscanearFacturaActivity extends AppCompatActivity {
         } else {
             setResult(RESULT_CANCELED);
         }
+
         finish();
     }
 
-    /**
-     * El contenido del QR de facturas electrónicas suele ser una URL con
-     * parámetros. Aquí buscamos parámetros comunes como "valor", "total" o "monto".
-     * AJUSTA este método según el formato real de las facturas que van a escanear
-     * (SRI Ecuador, DIAN Colombia, etc.) — pégame un ejemplo de QR real y te
-     * dejo el parser exacto.
-     */
     private double extraerTotal(String contenidoQr) {
         try {
-            // Caso 1: el QR contiene directamente un número (ej. "45.90")
             return Double.parseDouble(contenidoQr.trim());
         } catch (NumberFormatException ignored) { }
 

@@ -13,19 +13,14 @@ import java.util.List;
 
 @Dao
 public interface ListaCompraDao {
-
     @Insert
     long insertar(ListaCompra lista);
-
     @Update
     void actualizar(ListaCompra lista);
-
     @Delete
     void eliminar(ListaCompra lista);
-
     @Query("SELECT * FROM listas_compra ORDER BY fechaCreacion DESC")
     LiveData<List<ListaCompra>> obtenerTodas();
-
     @Query("SELECT * FROM listas_compra WHERE id = :id")
     ListaCompra obtenerPorId(int id);
 }

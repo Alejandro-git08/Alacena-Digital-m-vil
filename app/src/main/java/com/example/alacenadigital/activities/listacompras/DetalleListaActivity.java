@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,11 +21,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DetalleListaActivity extends AppCompatActivity {
-
-    // ---- Contrato de integración con el inventario (compañero) ----
-    // Al volver de InventarioActivity en "modo selección", debe enviar:
-    //   putExtra("productos_seleccionados", ArrayList<ProductoSeleccionado> o similar)
-    // Ver el método onActivityResult más abajo.
     public static final int REQUEST_SELECCIONAR_INVENTARIO = 100;
     public static final int REQUEST_PRODUCTO_NUEVO = 101;
     public static final int REQUEST_ESCANEAR_QR = 102;
@@ -78,39 +74,46 @@ public class DetalleListaActivity extends AppCompatActivity {
     }
 
     private void mostrarDialogoAgregar() {
-        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_agregar_producto, null);
-        AlertDialog dialog = new AlertDialog.Builder(this).setView(dialogView).create();
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_agregar_producto_simple, null);
+        EditText etNombre = dialogView.findViewById(R.id.etNombreProducto);
+        EditText etPrecio = dialogView.findViewById(R.id.etPrecioProducto);
 
-        dialogView.findViewById(R.id.btnAgregarDelInventario).setOnClickListener(v -> {
-            dialog.dismiss();
-            abrirSeleccionDeInventario();
-        });
+        new AlertDialog.Builder(this)
+                .setTitle("Agregar producto")
+                .setView(dialogView)
+                .setPositiveButton("Agregar", (dialog, which) -> {
+                    String nombre = etNombre.getText().toString().trim();
+                    String precioTexto = etPrecio.getText().toString().trim();
 
-        dialogView.findViewById(R.id.btnAgregarNuevo).setOnClickListener(v -> {
-            dialog.dismiss();
-            abrirFormularioProductoNuevo();
-        });
+                    if (nombre.isEmpty()) {
+                        Toast.makeText(this, "Escribe el nombre del producto", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
 
-        dialog.show();
+                    double precio;
+                    try {
+                        precio = precioTexto.isEmpty() ? 0 : Double.parseDouble(precioTexto);
+                    } catch (NumberFormatException e) {
+                        Toast.makeText(this, "Escribe un precio válido", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    ProductoListaCompra nuevo = new ProductoListaCompra(
+                            listaId, null, nombre, 1, "unidad", precio, false);
+                    List<ProductoListaCompra> lista = new ArrayList<>();
+                    lista.add(nuevo);
+                    viewModel.agregarProductos(lista);
+                })
+                .setNegativeButton("Cancelar", (dialog, which) -> dialog.dismiss())
+                .show();
     }
 
-    /**
-     * TODO INTEGRACIÓN: Reemplaza "InventarioActivity" por el nombre real
-     * de la Activity de tu compañero cuando esté lista para modo selección.
-     * Le pasamos un extra EXTRA_MODO_SELECCION = true para indicarle que
-     * debe mostrar checkboxes y devolver la lista seleccionada con setResult().
-     */
     private void abrirSeleccionDeInventario() {
         Intent intent = new Intent(this, com.example.alacenadigital.activities.inventario.InventarioActivity.class);
         intent.putExtra(EXTRA_MODO_SELECCION, true);
         startActivityForResult(intent, REQUEST_SELECCIONAR_INVENTARIO);
     }
 
-    /**
-     * TODO INTEGRACIÓN: Reemplaza por FormularioProductoActivity de tu compañero.
-     * Él debe devolver, vía setResult(RESULT_OK, intent), los datos del producto
-     * nuevo: nombre, cantidad, unidad y precio (ver claves EXTRA_* abajo).
-     */
     private void abrirFormularioProductoNuevo() {
         Intent intent = new Intent(this,
                 com.example.alacenadigital.activities.inventario.FormularioProductoActivity.class);
@@ -122,19 +125,10 @@ public class DetalleListaActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode != RESULT_OK || data == null) return;
 
-        if (requestCode == REQUEST_SELECCIONAR_INVENTARIO) {
-            // Espera una lista de productos seleccionados. Ajusta el parseo
-            // según la estructura real que use tu compañero.
-            List<ProductoListaCompra> seleccionados = new ArrayList<>();
-            // Ejemplo de contrato esperado (ajustar nombres reales):
-            // ArrayList<Integer> ids = data.getIntegerArrayListExtra("ids_seleccionados");
-            // ArrayList<String> nombres = data.getStringArrayListExtra("nombres_seleccionados");
-            // ArrayList<Double> precios = ...
-            // for (int i = 0; i < ids.size(); i++) {
-            //     seleccionados.add(new ProductoListaCompra(listaId, ids.get(i), nombres.get(i), 1, "unidad", precios.get(i), false));
-            // }
-            if (!seleccionados.isEmpty()) {
-                viewModel.agregarProductos(seleccionados);
+        if (requestCode == REQUEST_ESCANEAR_QR) {
+            double total = data.getDoubleExtra(EscanearFacturaActivity.EXTRA_TOTAL, -1);
+            if (total >= 0) {
+                viewModel.guardarCompra(listaId, total);
             }
         }
 
@@ -152,22 +146,15 @@ public class DetalleListaActivity extends AppCompatActivity {
                 viewModel.agregarProductos(lista);
             }
         }
-
-        if (requestCode == REQUEST_ESCANEAR_QR) {
-            double total = data.getDoubleExtra(EscanearFacturaActivity.EXTRA_TOTAL, -1);
-            if (total >= 0) {
-                viewModel.guardarCompra(listaId, total);
-                Toast.makeText(this, "Total registrado: $" + total, Toast.LENGTH_LONG).show();
-            }
-        }
     }
 
     private void mostrarTotal() {
-        double total = viewModel.obtenerUltimoTotal(listaId);
-        new AlertDialog.Builder(this)
-                .setTitle("Total de la compra")
-                .setMessage(total >= 0 ? ("$" + total) : "Aún no has escaneado ninguna factura")
-                .setPositiveButton("Aceptar", null)
-                .show();
+        viewModel.obtenerUltimoTotalAsync(listaId, total -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("Total de la compra")
+                    .setMessage(total >= 0 ? ("$" + total) : "Aún no has escaneado ninguna factura")
+                    .setPositiveButton("Aceptar", null)
+                    .show();
+        });
     }
 }

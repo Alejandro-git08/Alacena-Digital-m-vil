@@ -16,18 +16,15 @@ import androidx.room.PrimaryKey;
         indices = { @Index("listaId") }
 )
 public class ProductoListaCompra {
-
     @PrimaryKey(autoGenerate = true)
     private int id;
-
-    private int listaId;          // A qué lista pertenece
-    private Integer productoInventarioId; // null si es producto nuevo (no viene del inventario)
+    private int listaId;
+    private Integer productoInventarioId;
     private String nombre;
     private double cantidad;
     private String unidad;
     private double precio;
-    private boolean comprado;      // círculo marcado o no
-
+    private boolean comprado;
     public ProductoListaCompra(int listaId, Integer productoInventarioId, String nombre,
                                double cantidad, String unidad, double precio, boolean comprado) {
         this.listaId = listaId;
